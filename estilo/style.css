@@ -1,0 +1,340 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Fuente base */
+body {
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 
+                 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: #f9f9f9;
+}
+
+/* ====== HEADER ====== */
+header {
+    width: 100%;
+    height: 600px;
+    position: relative; /* Necesario para el video */
+    overflow: hidden;   /* Evita que el video se salga */
+}
+
+/* 🎥 VIDEO DE FONDO */
+.video-fondo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Hace que el video llene todo */
+    z-index: -1; /* Lo manda al fondo */
+}
+
+/* ====== NAVBAR ====== */
+nav {
+    text-align: right;
+    padding: 30px 50px 0 0;
+}
+
+nav ul {
+    list-style: none;
+}
+
+nav li {
+    display: inline-block;
+    margin-left: 20px;
+}
+
+nav a {
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    text-decoration: underline;
+    color: #ffe0f0; /* Tonalidad más clara al pasar el cursor */
+}
+
+/* ====== TEXTO DEL HEADER ====== */
+header .texto-header {
+    display: flex;
+    height: 430px;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+header .texto-header h1 {
+    color: white;
+    font-size: 60px;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+header .texto-header h2 {
+    color: white;
+    font-size: 30px;
+    font-weight: 300;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+/* ====== SECCIÓN SOBRE NOSOTROS ====== */
+main .sobre-nosotros {
+    padding: 50px 20px 60px 20px;
+    text-align: center;
+}
+
+.titulo {
+    font-size: 32px;
+    margin-bottom: 40px;
+    color: #ff0000;
+    text-align: center;
+}
+
+.contenedor-sobre-nosotros {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: center;
+}
+
+/* Imagen en sección */
+.imagen-about-us {
+    width: 45%;
+    max-width: 500px;
+    border-radius: 10px;
+}
+
+/* Contenido textual */
+.contenido-textos {
+    width: 50%;
+    min-width: 300px;
+    text-align: left;
+}
+
+.contenido-textos h3 {
+    margin-bottom: 10px;
+    font-size: 20px;
+    color: #444;
+    display: flex;
+    align-items: center;
+}
+
+.contenido-textos h3 span {
+    background: #444;
+    color: #fff;
+    border-radius: 50%;
+    text-align: center;
+    width: 30px;
+    height: 30px;
+    margin-right: 10px;
+    font-weight: bold;
+    font-size: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.contenido-textos p {
+    margin-bottom: 25px;
+    color: #555;
+    font-size: 16px;
+    padding-left: 15px;
+    text-align: justify;
+}
+
+/* ====== PORTAFOLIO ====== */
+.portafolio {
+    background: #0e2bad;
+    padding: 50px 20px;
+}
+
+.galeria-port {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.imagen-port {
+    width: 24%;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 0 6px 0 rgba(0, 0, 0, 0.6);
+    border-radius: 10px;
+}
+
+.imagen-port > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s;
+}
+
+.imagen-port:hover img {
+    transform: scale(1.1); /* efecto zoom */
+}
+
+.hover-galeria {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    transform: scale(0);
+    background: hsla(273, 91%, 27%, 0.7);
+    transition: transform .5s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.hover-galeria i {
+    font-size: 40px;
+    color: aqua;
+    margin-bottom: 10px;
+}
+
+.hover-galeria p {
+    color: #fff;
+    font-weight: bold;
+}
+
+.imagen-port:hover .hover-galeria {
+    transform: scale(1);
+}
+
+/* ====== CLIENTES ====== */
+.cards {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.cards .card {
+    background: #522599;
+    display: flex;
+    flex: 1 1 45%;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 10px;
+    box-shadow: 0 0 6px 0 rgba(0, 0, 0, 0.6);
+    padding: 15px;
+    gap: 15px;
+}
+
+.cards .card img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border: 3px solid #0e2bad;
+    border-radius: 50%;
+    display: block;
+}
+
+.cards .card .contenido-texto-card {
+    width: 60%;
+    color: #39ff13;
+}
+
+.cards .card .contenido-texto-card p {
+    font-weight: 300;
+    padding-top: 5px;
+}
+
+/* ====== SERVICIOS ====== */
+.about-services {
+    background: #ff13e0;
+    padding: 40px 20px;
+}
+
+.servicio-cont {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: center;
+}
+
+.servici-ind {
+    background: #522599;
+    width: 30%;
+    min-width: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 10px;
+    box-shadow: 0 0 6px 0 rgba(0, 0, 0, 0.6);
+    flex-direction: column;
+    padding: 20px;
+    text-align: center;
+}
+
+.servici-ind img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border: 3px solid #0e2bad;
+    border-radius: 50%;
+    display: block;
+}
+
+.servici-ind h3 {
+    color: #39ff13;
+    margin: 15px 0;
+}
+
+.servici-ind p {
+    font-weight: 300;
+    padding-top: 5px;
+    color: #fff;
+}
+
+/* ====== FOOTER ====== */
+.contenedor-footer {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 30px 20px;
+    background: #0bc714;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.content-foo {
+    margin-bottom: 20px;
+}
+
+.content-foo h4 {
+    color: white;
+    margin-bottom: 10px;
+    border-bottom: 3px solid rgb(183, 9, 189);
+    padding-bottom: 5px;
+}
+
+.content-foo p {
+    color: rgb(247, 11, 11);
+    border-bottom: 1px solid rgb(241, 241, 241);
+    padding-bottom: 10px;
+}
+.titulo-final{
+    text-align: center;
+    color: #ff0000;
+    margin: 20px 0 0 0; 
+    font-size: 24px;
+}
+.footer{
+    background: brown;
+    padding: 60px 0 30px 0;
+    overflow: hidden;
+}
